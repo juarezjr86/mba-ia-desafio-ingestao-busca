@@ -1,0 +1,15 @@
+-- docker/init.sql
+-- WHY is this file here? The pgvector/pgvector:pg16 Docker image ships with the
+-- pgVector extension code compiled and ready, but PostgreSQL does NOT activate it
+-- automatically. Extensions in PostgreSQL are like plugins — they exist on disk but
+-- are "off" by default. This SQL command turns it on for our database.
+--
+-- WHY IF NOT EXISTS? Safety guard. If this script somehow runs twice (e.g., after
+-- a manual CREATE EXTENSION earlier), IF NOT EXISTS prevents an error that would
+-- halt initialization.
+--
+-- WHY here and not in Python code? Running it here guarantees the extension exists
+-- BEFORE any Python script connects. If we relied on Python to create it, a race
+-- condition or permission error could cause the first ingest.py run to fail with
+-- a cryptic "type vector does not exist" error.
+CREATE EXTENSION IF NOT EXISTS vector;

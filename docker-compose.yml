@@ -1,0 +1,42 @@
+# docker-compose.yml
+# WHY Docker? Docker packages PostgreSQL + pgVector into a self-contained "box" that
+# runs identically on every machine. Without Docker, you would need to install
+# PostgreSQL manually on your OS — a different process on Mac, Windows, and Linux,
+# and a source of "it works on my machine" problems. Docker eliminates that.
+#
+# WHY pgvector/pgvector:pg16? This is the official Docker image maintained by the
+# pgVector project. The `:pg16` tag pins us to PostgreSQL 16 — using `:latest`
+# risks breaking changes when a new major version releases.
+version: "3.8"
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: pgvector_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: ${POSTGRES_DB:-vectordb}
+    ports:
+      - "5432:5432"
+    volumes:
+      # WHY this volume? Files placed in /docker-entrypoint-initdb.d/ are run
+      # automatically by PostgreSQL on the FIRST container start (fresh volume).
+      # This is how init.sql creates the vector extension before any app code runs.
+      - ./docker:/docker-entrypoint-initdb.d
+      # WHY pgdata? Without this, all database data disappears when the container
+      # stops. Named volumes persist data across docker compose stop/start cycles.
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # WHY a health check? It lets other tools (and scripts) know when PostgreSQL
+      # is truly ready to accept connections, not just "started". pg_isready is the
+      # official PostgreSQL readiness probe.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-user} -d ${POSTGRES_DB:-vectordb}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+    # WHY a named volume? Named volumes are managed by Docker and survive container
+    # removal. An anonymous volume (just "-/var/lib/...") is deleted with the container.
