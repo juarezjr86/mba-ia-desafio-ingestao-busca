@@ -1,0 +1,35 @@
+# .gitignore
+# WHY each entry:
+
+# Secrets — NEVER commit .env. It contains real API keys and passwords.
+# Committed secrets on public GitHub repos are harvested by bots within minutes.
+.env
+
+# Python virtual environment — venv/ is large (100s of MB) and machine-specific.
+# Anyone cloning the repo recreates it with: python3 -m venv venv && pip install -r requirements.txt
+venv/
+
+# Python bytecode cache — generated automatically by Python when running .py files.
+# Machine-specific, no value in version control.
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Python packaging artifacts
+*.egg-info/
+dist/
+build/
+
+# PDF files — often large and may contain proprietary content.
+# The README will instruct users where to place their document.pdf.
+*.pdf
+
+# OS-generated metadata files (not relevant to the project)
+.DS_Store
+Thumbs.db
+
+# IDE configuration (personal preference, not project config)
+.vscode/
+.idea/
+*.swp
