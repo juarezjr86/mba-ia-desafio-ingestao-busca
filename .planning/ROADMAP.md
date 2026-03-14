@@ -43,6 +43,12 @@
 
 **Requirements:** INFRA-01, INFRA-02, INFRA-03, INFRA-04, INFRA-05, INFRA-06, LEARN-06
 
+**Plans:** 2 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Docker + Python infrastructure files (docker-compose.yml, init.sql, requirements.txt, .env.example, .gitignore, src/ stubs)
+- [ ] 01-02-PLAN.md — Learning companion document (docs/LEARNING-infrastructure.md)
+
 ---
 
 ## Phase 2: PDF Ingestion Pipeline
@@ -174,4 +180,4 @@ Phase 1 (Infrastructure)
 
 ---
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-14 — initial creation*
+*Last updated: 2026-03-14 — Phase 1 plans created (01-01-PLAN.md, 01-02-PLAN.md)*
