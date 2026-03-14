@@ -1,8 +1,9 @@
 # Project State
 
 **Last updated:** 2026-03-14
-**Current phase:** Phase 1 — Infrastructure Setup (not started)
+**Current phase:** Phase 1 — Infrastructure Setup (in progress — Plan 02 complete)
 **Overall progress:** 0 / 5 phases complete
+**Last session stopped at:** Completed 01-infrastructure-setup Plan 02 (01-02-PLAN.md)
 
 ---
 
@@ -17,7 +18,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 ## Current Position
 
-**Next action:** Run `/gsd:plan-phase 1` to create a detailed execution plan for Phase 1 (Infrastructure Setup).
+**Next action:** Phase 1 Plans 01 and 02 are complete. Run `/gsd:execute-phase 1` for subsequent plans if any remain, or `/gsd:plan-phase 2` to begin Phase 2 (PDF Ingestion Pipeline).
 
 **What's ahead:**
 1. Phase 1: Infrastructure Setup — Docker, Python venv, requirements.txt, .env
@@ -32,7 +33,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 | Phase | Name | Status | Plans | Summary |
 |-------|------|--------|-------|---------|
-| 1 | Infrastructure Setup | Not Started | — | — |
+| 1 | Infrastructure Setup | In Progress | 2 | 01-01-SUMMARY.md, 01-02-SUMMARY.md |
 | 2 | PDF Ingestion Pipeline | Not Started | — | — |
 | 3 | Semantic Search | Not Started | — | — |
 | 4 | CLI Chat Interface | Not Started | — | — |
@@ -92,6 +93,8 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | 2026-03-14 | psycopg v3 (`psycopg[binary]`) | Required by `langchain-postgres`; psycopg2 will fail |
 | 2026-03-14 | HNSW index with cosine distance | Best out-of-box ANN performance; cosine correct for normalized embeddings |
 | 2026-03-14 | Phases are strictly sequential | Each phase is a prerequisite for the next (infra → ingest → search → chat) |
+| 2026-03-14 | PT-BR learning docs use analogies-first structure | MBA assignment: evaluator needs to see student understanding, not just working code |
+| 2026-03-14 | Document four pitfalls (vs three required) | Port 5432 conflict is a real failure mode; over-documenting pitfalls has no downside |
 
 ---
 

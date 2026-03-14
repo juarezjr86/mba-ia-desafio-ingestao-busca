@@ -46,8 +46,8 @@
 **Plans:** 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Docker + Python infrastructure files (docker-compose.yml, init.sql, requirements.txt, .env.example, .gitignore, src/ stubs)
-- [ ] 01-02-PLAN.md — Learning companion document (docs/LEARNING-infrastructure.md)
+- [x] 01-01-PLAN.md — Docker + Python infrastructure files (docker-compose.yml, init.sql, requirements.txt, .env.example, .gitignore, src/ stubs)
+- [x] 01-02-PLAN.md — Learning companion document (docs/LEARNING-infrastructure.md)
 
 ---
 
@@ -180,4 +180,4 @@ Phase 1 (Infrastructure)
 
 ---
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-14 — Phase 1 plans created (01-01-PLAN.md, 01-02-PLAN.md)*
+*Last updated: 2026-03-14 — Phase 1 Plans 01 and 02 complete (2/2 plans done)*

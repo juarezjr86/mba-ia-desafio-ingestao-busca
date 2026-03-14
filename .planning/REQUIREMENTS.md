@@ -49,7 +49,7 @@
 - [ ] **LEARN-03**: `src/chat.py` contains inline comments explaining the RAG pattern and prompt engineering decisions
 - [ ] **LEARN-04**: `docs/LEARNING-ingestion.md` — companion doc covering: PDF loaders, text splitting rationale, embedding concepts, pgVector storage
 - [ ] **LEARN-05**: `docs/LEARNING-rag.md` — companion doc covering: RAG pattern, why k=10, prompt engineering, hallucination prevention, RAG vs fine-tuning
-- [ ] **LEARN-06**: `docs/LEARNING-infrastructure.md` — companion doc covering: Docker containerization rationale, pgVector architecture, why not dedicated vector DBs
+- [x] **LEARN-06**: `docs/LEARNING-infrastructure.md` — companion doc covering: Docker containerization rationale, pgVector architecture, why not dedicated vector DBs
 
 ### Delivery (DELIVER)
 
@@ -128,7 +128,7 @@
 | LEARN-03 | Phase 4 | Pending |
 | LEARN-04 | Phase 2 | Pending |
 | LEARN-05 | Phase 4 | Pending |
-| LEARN-06 | Phase 1 | Pending |
+| LEARN-06 | Phase 1 | Complete |
 | DELIVER-01 | Phase 5 | Pending |
 | DELIVER-02 | Phase 5 | Pending |
 | DELIVER-03 | Phase 5 | Pending |
@@ -141,4 +141,4 @@
 
 ---
 *Requirements defined: 2026-03-14*
-*Last updated: 2026-03-14 — initial definition from assignment spec + research synthesis*
+*Last updated: 2026-03-14 — LEARN-06 completed in Phase 1 Plan 02*
