@@ -17,5 +17,8 @@
   "planning": {
     "commit_docs": true,
     "search_gitignored": false
+  },
+  "workflow": {
+    "_auto_chain_active": false
   }
 }

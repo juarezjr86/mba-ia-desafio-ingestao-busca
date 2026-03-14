@@ -1,9 +1,9 @@
 # Project State
 
 **Last updated:** 2026-03-14
-**Current phase:** Phase 1 — Infrastructure Setup (in progress — Plan 02 complete)
-**Overall progress:** 0 / 5 phases complete
-**Last session stopped at:** Completed 01-infrastructure-setup Plan 02 (01-02-PLAN.md)
+**Current phase:** Phase 2 — PDF Ingestion Pipeline (not started)
+**Overall progress:** 1 / 5 phases complete
+**Last session stopped at:** Phase 1 complete — all 7 requirements verified (INFRA-01..06, LEARN-06)
 
 ---
 
@@ -18,7 +18,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 ## Current Position
 
-**Next action:** Phase 1 Plans 01 and 02 are complete. Run `/gsd:execute-phase 1` for subsequent plans if any remain, or `/gsd:plan-phase 2` to begin Phase 2 (PDF Ingestion Pipeline).
+**Next action:** Phase 1 is complete and verified. Run `/gsd:plan-phase 2` to begin Phase 2 (PDF Ingestion Pipeline).
 
 **What's ahead:**
 1. Phase 1: Infrastructure Setup — Docker, Python venv, requirements.txt, .env
@@ -33,7 +33,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 | Phase | Name | Status | Plans | Summary |
 |-------|------|--------|-------|---------|
-| 1 | Infrastructure Setup | In Progress | 2 | 01-01-SUMMARY.md, 01-02-SUMMARY.md |
+| 1 | Infrastructure Setup | **Complete** | 2 | 01-01-SUMMARY.md, 01-02-SUMMARY.md |
 | 2 | PDF Ingestion Pipeline | Not Started | — | — |
 | 3 | Semantic Search | Not Started | — | — |
 | 4 | CLI Chat Interface | Not Started | — | — |
