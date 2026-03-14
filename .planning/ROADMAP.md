@@ -9,7 +9,7 @@
 
 | Phase | Name | Goal | Requirements |
 |-------|------|------|--------------|
-| 1 | Infrastructure Setup | Working Docker + PostgreSQL/pgVector + Python environment | INFRA-01..06, LEARN-06 |
+| 1 | 2/2 | Complete   | 2026-03-14 |
 | 2 | PDF Ingestion Pipeline | `ingest.py` runs end-to-end: PDF → chunks → embeddings → pgVector | INGEST-01..06, LEARN-01, LEARN-04 |
 | 3 | Semantic Search | `search.py` retrieves relevant chunks via similarity search | SEARCH-01..04, LEARN-02 |
 | 4 | CLI Chat Interface | `chat.py` REPL: question → retrieve → generate → answer | CHAT-01..07, LEARN-03, LEARN-05 |
@@ -43,7 +43,7 @@
 
 **Requirements:** INFRA-01, INFRA-02, INFRA-03, INFRA-04, INFRA-05, INFRA-06, LEARN-06
 
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 01-01-PLAN.md — Docker + Python infrastructure files (docker-compose.yml, init.sql, requirements.txt, .env.example, .gitignore, src/ stubs)
