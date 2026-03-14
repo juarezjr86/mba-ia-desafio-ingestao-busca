@@ -1,0 +1,116 @@
+# Project State
+
+**Last updated:** 2026-03-14
+**Current phase:** Phase 1 — Infrastructure Setup (not started)
+**Overall progress:** 0 / 5 phases complete
+
+---
+
+## Project Reference
+
+See: `.planning/PROJECT.md` (updated 2026-03-14)
+
+**Core value:** A working CLI that answers questions grounded ONLY in the ingested PDFs — demonstrating mastery of the full load → split → embed → store → retrieve → generate pipeline.
+**Current milestone:** v1.0 — MBA IA Assignment Submission
+
+---
+
+## Current Position
+
+**Next action:** Run `/gsd:plan-phase 1` to create a detailed execution plan for Phase 1 (Infrastructure Setup).
+
+**What's ahead:**
+1. Phase 1: Infrastructure Setup — Docker, Python venv, requirements.txt, .env
+2. Phase 2: PDF Ingestion Pipeline — ingest.py + LEARNING docs
+3. Phase 3: Semantic Search — search.py
+4. Phase 4: CLI Chat Interface — chat.py + RAG LEARNING docs
+5. Phase 5: Documentation & Delivery — README, GitHub
+
+---
+
+## Phase Status
+
+| Phase | Name | Status | Plans | Summary |
+|-------|------|--------|-------|---------|
+| 1 | Infrastructure Setup | Not Started | — | — |
+| 2 | PDF Ingestion Pipeline | Not Started | — | — |
+| 3 | Semantic Search | Not Started | — | — |
+| 4 | CLI Chat Interface | Not Started | — | — |
+| 5 | Documentation & Delivery | Not Started | — | — |
+
+---
+
+## Key Context
+
+### Assignment Spec
+- Source: `docs/instrucoes.md`
+- Deliverable: Public GitHub repo + README with execution instructions
+- Grading criteria: Working system + demonstrable understanding of each component
+- Language: Portuguese (prompt templates and CLI output are in PT-BR)
+
+### Fixed Parameters (do not change)
+- Chunk size: 1000 characters
+- Overlap: 150 characters
+- Embedding model: `text-embedding-3-small`
+- LLM: `gpt-5-nano` (verify availability at runtime; fallback: `gpt-4o-mini`)
+- k value: 10 nearest neighbors
+- Text splitter: `RecursiveCharacterTextSplitter`
+
+### Mandatory Project Structure
+```
+├── docker-compose.yml
+├── requirements.txt
+├── .env.example
+├── src/
+│   ├── ingest.py
+│   ├── search.py
+│   └── chat.py
+├── document.pdf
+└── README.md
+```
+
+### Critical Package Notes
+- Use `langchain-postgres` (NOT `langchain-community.vectorstores.PGVector` — deprecated)
+- Use `psycopg[binary]` (psycopg v3, NOT `psycopg2-binary`)
+- Connection string prefix: `postgresql+psycopg://` (not `postgresql+psycopg2://`)
+- Docker image: `pgvector/pgvector:pg16` (not the old `ankane/pgvector`)
+
+### Learner Profile
+- Python beginner — explain concepts with analogies, not just technical definitions
+- MBA assignment context — explanations must be demonstrable to evaluators
+- Learning style: Both inline comments AND companion LEARNING.md docs
+- Workflow: Interactive mode
+
+---
+
+## Decisions Log
+
+| Date | Decision | Rationale |
+|------|----------|-----------|
+| 2026-03-14 | `RecursiveCharacterTextSplitter` over `CharacterTextSplitter` | Recursive guarantees chunk size compliance with irregular PDF whitespace |
+| 2026-03-14 | `langchain-postgres` package | `langchain-community` PGVector is deprecated in v0.3+ |
+| 2026-03-14 | psycopg v3 (`psycopg[binary]`) | Required by `langchain-postgres`; psycopg2 will fail |
+| 2026-03-14 | HNSW index with cosine distance | Best out-of-box ANN performance; cosine correct for normalized embeddings |
+| 2026-03-14 | Phases are strictly sequential | Each phase is a prerequisite for the next (infra → ingest → search → chat) |
+
+---
+
+## Open Questions
+
+- [ ] Verify `gpt-5-nano` model string is valid with OpenAI API (Phase 4)
+- [ ] Confirm exact `langchain-postgres` version pin compatible with psycopg v3 (Phase 1)
+- [ ] Check whether `PGVector.from_documents()` supports upsert/deduplication in current version (Phase 2)
+
+---
+
+## Research Summary
+
+See `.planning/research/SUMMARY.md` for key findings.
+Research files:
+- `01-langchain-ingestion.md` — Document loaders, text splitting, LangChain v0.3 packages
+- `02-pgvector.md` — pgVector architecture, indexes, similarity metrics, Docker setup
+- `03-rag-embeddings.md` — RAG pattern, embedding models, k value, hallucination prevention
+- `04-docker-setup.md` — Docker Compose, Python project structure, pitfalls
+
+---
+*State initialized: 2026-03-14*
