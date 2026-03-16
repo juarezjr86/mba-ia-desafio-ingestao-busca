@@ -76,6 +76,12 @@ Plans:
 
 **Requirements:** INGEST-01..06, LEARN-01, LEARN-04
 
+**Plans:** 2 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — src/ingest.py: complete annotated ingestion pipeline (INGEST-01..06 + LEARN-01)
+- [ ] 02-02-PLAN.md — docs/LEARNING-ingestion.md: PT-BR companion learning document (LEARN-04)
+
 ---
 
 ## Phase 3: Semantic Search
