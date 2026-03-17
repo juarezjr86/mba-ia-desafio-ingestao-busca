@@ -18,12 +18,12 @@
 
 ### Ingestion Pipeline (INGEST)
 
-- [ ] **INGEST-01**: `src/ingest.py` loads a PDF file using `PyPDFLoader` from `langchain_community.document_loaders`
-- [ ] **INGEST-02**: Text is split into chunks of exactly 1000 characters with 150-character overlap using `RecursiveCharacterTextSplitter`
-- [ ] **INGEST-03**: Each chunk is converted to an embedding vector using `OpenAIEmbeddings` with model `text-embedding-3-small`
-- [ ] **INGEST-04**: Vectors are stored in PostgreSQL via `PGVector` from `langchain_postgres`
-- [ ] **INGEST-05**: Script is idempotent — re-running does not create duplicate vectors (handled via collection reset or documented `docker compose down -v` reset procedure)
-- [ ] **INGEST-06**: Script prints progress feedback (documents loaded, chunks created, vectors stored)
+- [x] **INGEST-01**: `src/ingest.py` loads a PDF file using `PyPDFLoader` from `langchain_community.document_loaders`
+- [x] **INGEST-02**: Text is split into chunks of exactly 1000 characters with 150-character overlap using `RecursiveCharacterTextSplitter`
+- [x] **INGEST-03**: Each chunk is converted to an embedding vector using `OpenAIEmbeddings` with model `text-embedding-3-small`
+- [x] **INGEST-04**: Vectors are stored in PostgreSQL via `PGVector` from `langchain_postgres`
+- [x] **INGEST-05**: Script is idempotent — re-running does not create duplicate vectors (handled via collection reset or documented `docker compose down -v` reset procedure)
+- [x] **INGEST-06**: Script prints progress feedback (documents loaded, chunks created, vectors stored)
 
 ### Semantic Search (SEARCH)
 
@@ -44,7 +44,7 @@
 
 ### Learning Documentation (LEARN)
 
-- [ ] **LEARN-01**: `src/ingest.py` contains rich inline comments explaining WHY each step exists, not just what it does
+- [x] **LEARN-01**: `src/ingest.py` contains rich inline comments explaining WHY each step exists, not just what it does
 - [ ] **LEARN-02**: `src/search.py` contains inline comments explaining similarity search, cosine distance, and k value effects
 - [ ] **LEARN-03**: `src/chat.py` contains inline comments explaining the RAG pattern and prompt engineering decisions
 - [ ] **LEARN-04**: `docs/LEARNING-ingestion.md` — companion doc covering: PDF loaders, text splitting rationale, embedding concepts, pgVector storage
@@ -106,12 +106,12 @@
 | INFRA-04 | Phase 1 | Pending |
 | INFRA-05 | Phase 1 | Pending |
 | INFRA-06 | Phase 1 | Pending |
-| INGEST-01 | Phase 2 | Pending |
-| INGEST-02 | Phase 2 | Pending |
-| INGEST-03 | Phase 2 | Pending |
-| INGEST-04 | Phase 2 | Pending |
-| INGEST-05 | Phase 2 | Pending |
-| INGEST-06 | Phase 2 | Pending |
+| INGEST-01 | Phase 2 | Complete |
+| INGEST-02 | Phase 2 | Complete |
+| INGEST-03 | Phase 2 | Complete |
+| INGEST-04 | Phase 2 | Complete |
+| INGEST-05 | Phase 2 | Complete |
+| INGEST-06 | Phase 2 | Complete |
 | SEARCH-01 | Phase 3 | Pending |
 | SEARCH-02 | Phase 3 | Pending |
 | SEARCH-03 | Phase 3 | Pending |
@@ -123,7 +123,7 @@
 | CHAT-05 | Phase 4 | Pending |
 | CHAT-06 | Phase 4 | Pending |
 | CHAT-07 | Phase 4 | Pending |
-| LEARN-01 | Phase 2 | Pending |
+| LEARN-01 | Phase 2 | Complete |
 | LEARN-02 | Phase 3 | Pending |
 | LEARN-03 | Phase 4 | Pending |
 | LEARN-04 | Phase 2 | Pending |

@@ -1,9 +1,9 @@
 # Project State
 
-**Last updated:** 2026-03-14
-**Current phase:** Phase 2 — PDF Ingestion Pipeline (not started)
-**Overall progress:** 1 / 5 phases complete
-**Last session stopped at:** Phase 1 complete — all 7 requirements verified (INFRA-01..06, LEARN-06)
+**Last updated:** 2026-03-17
+**Current phase:** Phase 2 — PDF Ingestion Pipeline (in progress — 02-01 awaiting checkpoint)
+**Overall progress:** 1 / 5 phases complete (Phase 2 in progress)
+**Last session stopped at:** Phase 2 Plan 01 — Task 1 complete (8b15f40), awaiting checkpoint:human-verify (Task 2)
 
 ---
 
@@ -18,7 +18,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 ## Current Position
 
-**Next action:** Phase 1 is complete and verified. Run `/gsd:plan-phase 2` to begin Phase 2 (PDF Ingestion Pipeline).
+**Next action:** Run `python src/ingest.py` to verify end-to-end execution, then type "aprovado" to proceed to Phase 2 Plan 02.
 
 **What's ahead:**
 1. Phase 1: Infrastructure Setup — Docker, Python venv, requirements.txt, .env
@@ -34,7 +34,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | Phase | Name | Status | Plans | Summary |
 |-------|------|--------|-------|---------|
 | 1 | Infrastructure Setup | **Complete** | 2 | 01-01-SUMMARY.md, 01-02-SUMMARY.md |
-| 2 | PDF Ingestion Pipeline | Not Started | — | — |
+| 2 | PDF Ingestion Pipeline | **In Progress** | 2 | 02-01-SUMMARY.md |
 | 3 | Semantic Search | Not Started | — | — |
 | 4 | CLI Chat Interface | Not Started | — | — |
 | 5 | Documentation & Delivery | Not Started | — | — |
@@ -95,6 +95,8 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | 2026-03-14 | Phases are strictly sequential | Each phase is a prerequisite for the next (infra → ingest → search → chat) |
 | 2026-03-14 | PT-BR learning docs use analogies-first structure | MBA assignment: evaluator needs to see student understanding, not just working code |
 | 2026-03-14 | Document four pitfalls (vs three required) | Port 5432 conflict is a real failure mode; over-documenting pitfalls has no downside |
+| 2026-03-17 | `pre_delete_collection=True` over upsert | Simpler, deterministic idempotency at assignment scale — no benefit to preserving old vectors |
+| 2026-03-17 | No `if __name__ == "__main__"` guard in ingest.py | Beginner audience; guard adds visual noise without benefit for a single-purpose script |
 
 ---
 
@@ -102,7 +104,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 - [ ] Verify `gpt-5-nano` model string is valid with OpenAI API (Phase 4)
 - [ ] Confirm exact `langchain-postgres` version pin compatible with psycopg v3 (Phase 1)
-- [ ] Check whether `PGVector.from_documents()` supports upsert/deduplication in current version (Phase 2)
+- [x] Check whether `PGVector.from_documents()` supports upsert/deduplication in current version (Phase 2) — resolved: used pre_delete_collection=True for idempotency
 
 ---
 
