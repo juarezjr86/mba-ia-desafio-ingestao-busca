@@ -1,9 +1,9 @@
 # Project State
 
 **Last updated:** 2026-03-18
-**Current phase:** Phase 2 — PDF Ingestion Pipeline (complete — 02-01 and 02-02 done)
-**Overall progress:** 1 / 5 phases complete (Phase 2 complete, Phase 3 next)
-**Last session stopped at:** Phase 2 complete — src/ingest.py verified + docs/LEARNING-ingestion.md created; proceeding to Phase 3 (search.py)
+**Current phase:** Phase 3 — Semantic Search (03-01 complete)
+**Overall progress:** 2 / 5 phases complete (Phase 3 Plan 1 done — search.py + LEARNING-rag.md)
+**Last session stopped at:** Completed 03-01-PLAN.md — src/search.py verified end-to-end (10 results, cosine distance) + docs/LEARNING-rag.md created
 
 ---
 
@@ -18,7 +18,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 ## Current Position
 
-**Next action:** Execute Phase 3 — create `src/search.py` semantic search implementation.
+**Next action:** Execute Phase 4 — create `src/chat.py` CLI chat interface (RAG generation step).
 
 **What's ahead:**
 1. Phase 1: Infrastructure Setup — Docker, Python venv, requirements.txt, .env
@@ -35,7 +35,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 |-------|------|--------|-------|---------|
 | 1 | Infrastructure Setup | **Complete** | 2 | 01-01-SUMMARY.md, 01-02-SUMMARY.md |
 | 2 | PDF Ingestion Pipeline | **Complete** | 2 | 02-01-SUMMARY.md, 02-02-SUMMARY.md |
-| 3 | Semantic Search | Not Started | — | — |
+| 3 | Semantic Search | **In Progress** | 1 | 03-01-SUMMARY.md |
 | 4 | CLI Chat Interface | Not Started | — | — |
 | 5 | Documentation & Delivery | Not Started | — | — |
 
@@ -99,6 +99,8 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | 2026-03-17 | No `if __name__ == "__main__"` guard in ingest.py | Beginner audience; guard adds visual noise without benefit for a single-purpose script |
 | 2026-03-18 | `GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")` instead of `OpenAIEmbeddings` | Project uses Gemini API credentials; OpenAI embeddings would fail authentication. All phases (search, chat) must use the same model. |
 | 2026-03-18 | LEARNING-ingestion.md documents 768 dims (gemini-embedding-001) not 1536 (OpenAI plan template) | Learning doc must match actual implementation — factual accuracy over plan template fidelity |
+| 2026-03-18 | PGVector constructor (not from_documents) for search.py | from_documents deletes the collection — read-only search must use constructor |
+| 2026-03-18 | "Distância coseno (menor = mais similar)" label in search output | Counter-intuitive lower=better output needs explicit clarification for evaluators |
 
 ---
 

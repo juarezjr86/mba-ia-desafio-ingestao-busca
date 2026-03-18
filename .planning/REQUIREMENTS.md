@@ -27,10 +27,10 @@
 
 ### Semantic Search (SEARCH)
 
-- [ ] **SEARCH-01**: `src/search.py` connects to the vector store and performs similarity search
-- [ ] **SEARCH-02**: Similarity search uses `similarity_search_with_score(query, k=10)` returning 10 nearest neighbors
-- [ ] **SEARCH-03**: Results are displayed with similarity scores for diagnostic/learning purposes
-- [ ] **SEARCH-04**: Script accepts a query as input (argument or prompt) and returns formatted results
+- [x] **SEARCH-01**: `src/search.py` connects to the vector store and performs similarity search
+- [x] **SEARCH-02**: Similarity search uses `similarity_search_with_score(query, k=10)` returning 10 nearest neighbors
+- [x] **SEARCH-03**: Results are displayed with similarity scores for diagnostic/learning purposes
+- [x] **SEARCH-04**: Script accepts a query as input (argument or prompt) and returns formatted results
 
 ### CLI Chat Interface (CHAT)
 
@@ -45,7 +45,7 @@
 ### Learning Documentation (LEARN)
 
 - [x] **LEARN-01**: `src/ingest.py` contains rich inline comments explaining WHY each step exists, not just what it does
-- [ ] **LEARN-02**: `src/search.py` contains inline comments explaining similarity search, cosine distance, and k value effects
+- [x] **LEARN-02**: `src/search.py` contains inline comments explaining similarity search, cosine distance, and k value effects
 - [ ] **LEARN-03**: `src/chat.py` contains inline comments explaining the RAG pattern and prompt engineering decisions
 - [x] **LEARN-04**: `docs/LEARNING-ingestion.md` — companion doc covering: PDF loaders, text splitting rationale, embedding concepts, pgVector storage
 - [ ] **LEARN-05**: `docs/LEARNING-rag.md` — companion doc covering: RAG pattern, why k=10, prompt engineering, hallucination prevention, RAG vs fine-tuning
@@ -112,10 +112,10 @@
 | INGEST-04 | Phase 2 | Complete |
 | INGEST-05 | Phase 2 | Complete |
 | INGEST-06 | Phase 2 | Complete |
-| SEARCH-01 | Phase 3 | Pending |
-| SEARCH-02 | Phase 3 | Pending |
-| SEARCH-03 | Phase 3 | Pending |
-| SEARCH-04 | Phase 3 | Pending |
+| SEARCH-01 | Phase 3 | Complete |
+| SEARCH-02 | Phase 3 | Complete |
+| SEARCH-03 | Phase 3 | Complete |
+| SEARCH-04 | Phase 3 | Complete |
 | CHAT-01 | Phase 4 | Pending |
 | CHAT-02 | Phase 4 | Pending |
 | CHAT-03 | Phase 4 | Pending |
@@ -124,7 +124,7 @@
 | CHAT-06 | Phase 4 | Pending |
 | CHAT-07 | Phase 4 | Pending |
 | LEARN-01 | Phase 2 | Complete |
-| LEARN-02 | Phase 3 | Pending |
+| LEARN-02 | Phase 3 | Complete |
 | LEARN-03 | Phase 4 | Pending |
 | LEARN-04 | Phase 2 | Complete |
 | LEARN-05 | Phase 4 | Pending |
