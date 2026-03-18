@@ -138,6 +138,13 @@ Plans:
 
 **Requirements:** CHAT-01..07, LEARN-03, LEARN-05
 
+**Plans:** 3 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — src/chat.py + .env.example OPENAI_API_KEY (CHAT-01..07, LEARN-03)
+- [ ] 04-02-PLAN.md — docs/LEARNING-rag.md generation sections 7-10 (LEARN-05)
+- [ ] 04-03-PLAN.md — end-to-end human verification checkpoint
+
 ---
 
 ## Phase 5: Documentation & Delivery
@@ -191,4 +198,4 @@ Phase 1 (Infrastructure)
 
 ---
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-18 — Phase 3 planned: 1 plan (03-01-PLAN.md)*
+*Last updated: 2026-03-18 — Phase 4 planned: 3 plans (04-01, 04-02, 04-03)*
