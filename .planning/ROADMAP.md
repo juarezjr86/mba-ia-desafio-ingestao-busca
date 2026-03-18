@@ -106,6 +106,11 @@ Plans:
 
 **Requirements:** SEARCH-01..04, LEARN-02
 
+**Plans:** 1 plan
+
+Plans:
+- [ ] 03-01-PLAN.md — src/search.py + docs/LEARNING-rag.md retrieval section (SEARCH-01..04, LEARN-02)
+
 ---
 
 ## Phase 4: CLI Chat Interface
@@ -186,4 +191,4 @@ Phase 1 (Infrastructure)
 
 ---
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-14 — Phase 1 Plans 01 and 02 complete (2/2 plans done)*
+*Last updated: 2026-03-18 — Phase 3 planned: 1 plan (03-01-PLAN.md)*
