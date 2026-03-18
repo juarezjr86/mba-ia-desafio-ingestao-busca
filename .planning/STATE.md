@@ -1,9 +1,9 @@
 # Project State
 
-**Last updated:** 2026-03-17
-**Current phase:** Phase 2 — PDF Ingestion Pipeline (in progress — 02-01 awaiting checkpoint)
+**Last updated:** 2026-03-18
+**Current phase:** Phase 2 — PDF Ingestion Pipeline (in progress — 02-01 complete, 02-02 next)
 **Overall progress:** 1 / 5 phases complete (Phase 2 in progress)
-**Last session stopped at:** Phase 2 Plan 01 — Task 1 complete (8b15f40), awaiting checkpoint:human-verify (Task 2)
+**Last session stopped at:** Phase 2 Plan 01 complete — src/ingest.py verified end-to-end ("aprovado"), proceeding to 02-02-PLAN.md
 
 ---
 
@@ -18,7 +18,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 ## Current Position
 
-**Next action:** Run `python src/ingest.py` to verify end-to-end execution, then type "aprovado" to proceed to Phase 2 Plan 02.
+**Next action:** Execute `02-02-PLAN.md` — create `docs/LEARNING-ingestion.md` PT-BR companion learning document.
 
 **What's ahead:**
 1. Phase 1: Infrastructure Setup — Docker, Python venv, requirements.txt, .env
@@ -34,7 +34,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | Phase | Name | Status | Plans | Summary |
 |-------|------|--------|-------|---------|
 | 1 | Infrastructure Setup | **Complete** | 2 | 01-01-SUMMARY.md, 01-02-SUMMARY.md |
-| 2 | PDF Ingestion Pipeline | **In Progress** | 2 | 02-01-SUMMARY.md |
+| 2 | PDF Ingestion Pipeline | **In Progress** | 2 | 02-01-SUMMARY.md (complete), 02-02-SUMMARY.md (pending) |
 | 3 | Semantic Search | Not Started | — | — |
 | 4 | CLI Chat Interface | Not Started | — | — |
 | 5 | Documentation & Delivery | Not Started | — | — |
@@ -97,6 +97,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | 2026-03-14 | Document four pitfalls (vs three required) | Port 5432 conflict is a real failure mode; over-documenting pitfalls has no downside |
 | 2026-03-17 | `pre_delete_collection=True` over upsert | Simpler, deterministic idempotency at assignment scale — no benefit to preserving old vectors |
 | 2026-03-17 | No `if __name__ == "__main__"` guard in ingest.py | Beginner audience; guard adds visual noise without benefit for a single-purpose script |
+| 2026-03-18 | `GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")` instead of `OpenAIEmbeddings` | Project uses Gemini API credentials; OpenAI embeddings would fail authentication. All phases (search, chat) must use the same model. |
 
 ---
 
