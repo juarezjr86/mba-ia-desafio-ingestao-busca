@@ -20,7 +20,7 @@
 
 - [x] **INGEST-01**: `src/ingest.py` loads a PDF file using `PyPDFLoader` from `langchain_community.document_loaders`
 - [x] **INGEST-02**: Text is split into chunks of exactly 1000 characters with 150-character overlap using `RecursiveCharacterTextSplitter`
-- [x] **INGEST-03**: Each chunk is converted to an embedding vector using `OpenAIEmbeddings` with model `text-embedding-3-small`
+- [x] **INGEST-03**: Each chunk is converted to an embedding vector using `GoogleGenerativeAIEmbeddings` with model `gemini-embedding-001` (project uses Google AI credentials, not OpenAI)
 - [x] **INGEST-04**: Vectors are stored in PostgreSQL via `PGVector` from `langchain_postgres`
 - [x] **INGEST-05**: Script is idempotent — re-running does not create duplicate vectors (handled via collection reset or documented `docker compose down -v` reset procedure)
 - [x] **INGEST-06**: Script prints progress feedback (documents loaded, chunks created, vectors stored)
@@ -141,4 +141,4 @@
 
 ---
 *Requirements defined: 2026-03-14*
-*Last updated: 2026-03-14 — LEARN-06 completed in Phase 1 Plan 02*
+*Last updated: 2026-03-18 — Phase 2 verified complete (INGEST-01..06, LEARN-01, LEARN-04); INGEST-03 description corrected to reflect actual Gemini implementation*

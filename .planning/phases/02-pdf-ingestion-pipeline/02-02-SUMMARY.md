@@ -115,6 +115,12 @@ None — this plan produces only a documentation file with no external service d
 - **Critical for Phase 3:** `search.py` must use `GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")` — same model as ingestion
 - `docs/LEARNING-search.md` (Phase 3 learning doc) should follow the same 7-section analogy-first structure established here
 
+## Self-Check: PASSED
+
+- `docs/LEARNING-ingestion.md` exists: FOUND
+- Task commit `28aa9b7` exists: FOUND
+- Metadata commit `ef71e8c` exists: FOUND
+
 ---
 *Phase: 02-pdf-ingestion-pipeline*
 *Completed: 2026-03-18*
