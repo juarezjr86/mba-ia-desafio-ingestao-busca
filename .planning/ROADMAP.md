@@ -10,7 +10,7 @@
 | Phase | Name | Goal | Requirements |
 |-------|------|------|--------------|
 | 1 | 2/2 | Complete   | 2026-03-14 |
-| 2 | 1/2 complete | In Progress |  |
+| 2 | 2/2 | Complete   | 2026-03-18 |
 | 3 | Semantic Search | `search.py` retrieves relevant chunks via similarity search | SEARCH-01..04, LEARN-02 |
 | 4 | CLI Chat Interface | `chat.py` REPL: question → retrieve → generate → answer | CHAT-01..07, LEARN-03, LEARN-05 |
 | 5 | Documentation & Delivery | README, LEARNING docs finalized, public GitHub repo | DELIVER-01..04 |
@@ -76,7 +76,7 @@ Plans:
 
 **Requirements:** INGEST-01..06, LEARN-01, LEARN-04
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 02-01-PLAN.md — src/ingest.py: complete annotated ingestion pipeline (INGEST-01..06 + LEARN-01) — verified end-to-end 2026-03-18

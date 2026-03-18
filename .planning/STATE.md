@@ -1,9 +1,9 @@
 # Project State
 
 **Last updated:** 2026-03-18
-**Current phase:** Phase 2 — PDF Ingestion Pipeline (in progress — 02-01 complete, 02-02 next)
-**Overall progress:** 1 / 5 phases complete (Phase 2 in progress)
-**Last session stopped at:** Phase 2 Plan 01 complete — src/ingest.py verified end-to-end ("aprovado"), proceeding to 02-02-PLAN.md
+**Current phase:** Phase 2 — PDF Ingestion Pipeline (complete — 02-01 and 02-02 done)
+**Overall progress:** 1 / 5 phases complete (Phase 2 complete, Phase 3 next)
+**Last session stopped at:** Phase 2 complete — src/ingest.py verified + docs/LEARNING-ingestion.md created; proceeding to Phase 3 (search.py)
 
 ---
 
@@ -18,7 +18,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 ## Current Position
 
-**Next action:** Execute `02-02-PLAN.md` — create `docs/LEARNING-ingestion.md` PT-BR companion learning document.
+**Next action:** Execute Phase 3 — create `src/search.py` semantic search implementation.
 
 **What's ahead:**
 1. Phase 1: Infrastructure Setup — Docker, Python venv, requirements.txt, .env
@@ -34,7 +34,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | Phase | Name | Status | Plans | Summary |
 |-------|------|--------|-------|---------|
 | 1 | Infrastructure Setup | **Complete** | 2 | 01-01-SUMMARY.md, 01-02-SUMMARY.md |
-| 2 | PDF Ingestion Pipeline | **In Progress** | 2 | 02-01-SUMMARY.md (complete), 02-02-SUMMARY.md (pending) |
+| 2 | PDF Ingestion Pipeline | **Complete** | 2 | 02-01-SUMMARY.md, 02-02-SUMMARY.md |
 | 3 | Semantic Search | Not Started | — | — |
 | 4 | CLI Chat Interface | Not Started | — | — |
 | 5 | Documentation & Delivery | Not Started | — | — |
@@ -98,6 +98,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | 2026-03-17 | `pre_delete_collection=True` over upsert | Simpler, deterministic idempotency at assignment scale — no benefit to preserving old vectors |
 | 2026-03-17 | No `if __name__ == "__main__"` guard in ingest.py | Beginner audience; guard adds visual noise without benefit for a single-purpose script |
 | 2026-03-18 | `GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")` instead of `OpenAIEmbeddings` | Project uses Gemini API credentials; OpenAI embeddings would fail authentication. All phases (search, chat) must use the same model. |
+| 2026-03-18 | LEARNING-ingestion.md documents 768 dims (gemini-embedding-001) not 1536 (OpenAI plan template) | Learning doc must match actual implementation — factual accuracy over plan template fidelity |
 
 ---
 

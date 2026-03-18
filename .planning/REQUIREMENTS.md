@@ -47,7 +47,7 @@
 - [x] **LEARN-01**: `src/ingest.py` contains rich inline comments explaining WHY each step exists, not just what it does
 - [ ] **LEARN-02**: `src/search.py` contains inline comments explaining similarity search, cosine distance, and k value effects
 - [ ] **LEARN-03**: `src/chat.py` contains inline comments explaining the RAG pattern and prompt engineering decisions
-- [ ] **LEARN-04**: `docs/LEARNING-ingestion.md` — companion doc covering: PDF loaders, text splitting rationale, embedding concepts, pgVector storage
+- [x] **LEARN-04**: `docs/LEARNING-ingestion.md` — companion doc covering: PDF loaders, text splitting rationale, embedding concepts, pgVector storage
 - [ ] **LEARN-05**: `docs/LEARNING-rag.md` — companion doc covering: RAG pattern, why k=10, prompt engineering, hallucination prevention, RAG vs fine-tuning
 - [x] **LEARN-06**: `docs/LEARNING-infrastructure.md` — companion doc covering: Docker containerization rationale, pgVector architecture, why not dedicated vector DBs
 
@@ -126,7 +126,7 @@
 | LEARN-01 | Phase 2 | Complete |
 | LEARN-02 | Phase 3 | Pending |
 | LEARN-03 | Phase 4 | Pending |
-| LEARN-04 | Phase 2 | Pending |
+| LEARN-04 | Phase 2 | Complete |
 | LEARN-05 | Phase 4 | Pending |
 | LEARN-06 | Phase 1 | Complete |
 | DELIVER-01 | Phase 5 | Pending |
