@@ -12,7 +12,7 @@
 | 1 | 2/2 | Complete   | 2026-03-14 |
 | 2 | 2/2 | Complete   | 2026-03-18 |
 | 3 | 1/1 | Complete    | 2026-03-18 |
-| 4 | CLI Chat Interface | `chat.py` REPL: question → retrieve → generate → answer | CHAT-01..07, LEARN-03, LEARN-05 |
+| 4 | 2/3 | In Progress|  |
 | 5 | Documentation & Delivery | README, LEARNING docs finalized, public GitHub repo | DELIVER-01..04 |
 
 ---
@@ -138,7 +138,7 @@ Plans:
 
 **Requirements:** CHAT-01..07, LEARN-03, LEARN-05
 
-**Plans:** 3 plans
+**Plans:** 2/3 plans executed
 
 Plans:
 - [ ] 04-01-PLAN.md — src/chat.py + .env.example OPENAI_API_KEY (CHAT-01..07, LEARN-03)

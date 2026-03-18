@@ -2,22 +2,22 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: Phase 3 — Semantic Search (03-01 complete)
-status: unknown
-last_updated: "2026-03-18T22:27:16.050Z"
+current_phase: Phase 4 — CLI Chat Interface (04-02 complete)
+status: in_progress
+last_updated: "2026-03-18T23:09:37Z"
 progress:
   total_phases: 5
-  completed_phases: 3
-  total_plans: 5
-  completed_plans: 5
+  completed_phases: 4
+  total_plans: 8
+  completed_plans: 7
 ---
 
 # Project State
 
 **Last updated:** 2026-03-18
-**Current phase:** Phase 3 — Semantic Search (03-01 complete)
-**Overall progress:** 2 / 5 phases complete (Phase 3 Plan 1 done — search.py + LEARNING-rag.md)
-**Last session stopped at:** Completed 03-01-PLAN.md — src/search.py verified end-to-end (10 results, cosine distance) + docs/LEARNING-rag.md created
+**Current phase:** Phase 4 — CLI Chat Interface (04-02 complete)
+**Overall progress:** 4 / 5 phases complete (Phase 4 both plans done — chat.py + LEARNING-rag.md sections 7-10)
+**Last session stopped at:** Completed 04-02-PLAN.md — docs/LEARNING-rag.md extended with generation sections 7-10 (complete 10-section RAG companion)
 
 ---
 
@@ -32,7 +32,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 ## Current Position
 
-**Next action:** Execute Phase 4 — create `src/chat.py` CLI chat interface (RAG generation step).
+**Next action:** Execute Phase 5 — README, GitHub setup, and final project delivery documentation.
 
 **What's ahead:**
 1. Phase 1: Infrastructure Setup — Docker, Python venv, requirements.txt, .env
@@ -49,8 +49,8 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 |-------|------|--------|-------|---------|
 | 1 | Infrastructure Setup | **Complete** | 2 | 01-01-SUMMARY.md, 01-02-SUMMARY.md |
 | 2 | PDF Ingestion Pipeline | **Complete** | 2 | 02-01-SUMMARY.md, 02-02-SUMMARY.md |
-| 3 | Semantic Search | **In Progress** | 1 | 03-01-SUMMARY.md |
-| 4 | CLI Chat Interface | Not Started | — | — |
+| 3 | Semantic Search | **Complete** | 1 | 03-01-SUMMARY.md |
+| 4 | CLI Chat Interface | **Complete** | 2 | 04-01-SUMMARY.md, 04-02-SUMMARY.md |
 | 5 | Documentation & Delivery | Not Started | — | — |
 
 ---
@@ -115,6 +115,8 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | 2026-03-18 | LEARNING-ingestion.md documents 768 dims (gemini-embedding-001) not 1536 (OpenAI plan template) | Learning doc must match actual implementation — factual accuracy over plan template fidelity |
 | 2026-03-18 | PGVector constructor (not from_documents) for search.py | from_documents deletes the collection — read-only search must use constructor |
 | 2026-03-18 | "Distância coseno (menor = mais similar)" label in search output | Counter-intuitive lower=better output needs explicit clarification for evaluators |
+| 2026-03-18 | Few-shot prompting (3 EXAMPLES in prompt) documented in LEARNING-rag.md | LLMs learn from patterns, not just instructions — 3 examples make refusal behavior consistent, not just described |
+| 2026-03-18 | RAG vs Fine-tuning decision table added to LEARNING-rag.md | Evaluator needs decision framework: RAG chosen because document is source of truth, questions are dynamic, pipeline is auditable |
 
 ---
 
