@@ -72,7 +72,7 @@ Each task was committed atomically:
 1. **Task 1: Add OPENAI_API_KEY to .env.example** - `a41bdd9` (chore)
 2. **Task 2: Create src/chat.py** - `f97334c` (feat)
 
-**Plan metadata:** `(pending)` (docs: complete plan)
+**Plan metadata:** `e82c5a2` (docs: complete plan)
 
 ## Files Created/Modified
 
