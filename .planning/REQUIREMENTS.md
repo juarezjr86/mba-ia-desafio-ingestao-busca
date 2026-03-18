@@ -34,19 +34,19 @@
 
 ### CLI Chat Interface (CHAT)
 
-- [ ] **CHAT-01**: `src/chat.py` runs a continuous REPL loop: user types a question, system returns an answer, loop repeats
-- [ ] **CHAT-02**: User question is vectorized and searched against the vector store (k=10)
-- [ ] **CHAT-03**: Retrieved chunks are assembled into a context block and injected into the specified prompt template
-- [ ] **CHAT-04**: Prompt template matches exactly the spec: CONTEXTO + REGRAS + fallback phrase + PERGUNTA DO USUÁRIO
-- [ ] **CHAT-05**: LLM model is `gpt-5-nano` (verify availability; fallback to `gpt-4o-mini` if unavailable)
-- [ ] **CHAT-06**: Answer is grounded ONLY in PDF content — questions outside context return "Não tenho informações necessárias para responder sua pergunta."
-- [ ] **CHAT-07**: CLI exits gracefully (Ctrl+C or empty input)
+- [x] **CHAT-01**: `src/chat.py` runs a continuous REPL loop: user types a question, system returns an answer, loop repeats
+- [x] **CHAT-02**: User question is vectorized and searched against the vector store (k=10)
+- [x] **CHAT-03**: Retrieved chunks are assembled into a context block and injected into the specified prompt template
+- [x] **CHAT-04**: Prompt template matches exactly the spec: CONTEXTO + REGRAS + fallback phrase + PERGUNTA DO USUÁRIO
+- [x] **CHAT-05**: LLM model is `gpt-5-nano` (verify availability; fallback to `gpt-4o-mini` if unavailable)
+- [x] **CHAT-06**: Answer is grounded ONLY in PDF content — questions outside context return "Não tenho informações necessárias para responder sua pergunta."
+- [x] **CHAT-07**: CLI exits gracefully (Ctrl+C or empty input)
 
 ### Learning Documentation (LEARN)
 
 - [x] **LEARN-01**: `src/ingest.py` contains rich inline comments explaining WHY each step exists, not just what it does
 - [x] **LEARN-02**: `src/search.py` contains inline comments explaining similarity search, cosine distance, and k value effects
-- [ ] **LEARN-03**: `src/chat.py` contains inline comments explaining the RAG pattern and prompt engineering decisions
+- [x] **LEARN-03**: `src/chat.py` contains inline comments explaining the RAG pattern and prompt engineering decisions
 - [x] **LEARN-04**: `docs/LEARNING-ingestion.md` — companion doc covering: PDF loaders, text splitting rationale, embedding concepts, pgVector storage
 - [x] **LEARN-05**: `docs/LEARNING-rag.md` — companion doc covering: RAG pattern, why k=10, prompt engineering, hallucination prevention, RAG vs fine-tuning
 - [x] **LEARN-06**: `docs/LEARNING-infrastructure.md` — companion doc covering: Docker containerization rationale, pgVector architecture, why not dedicated vector DBs
@@ -116,16 +116,16 @@
 | SEARCH-02 | Phase 3 | Complete |
 | SEARCH-03 | Phase 3 | Complete |
 | SEARCH-04 | Phase 3 | Complete |
-| CHAT-01 | Phase 4 | Pending |
-| CHAT-02 | Phase 4 | Pending |
-| CHAT-03 | Phase 4 | Pending |
-| CHAT-04 | Phase 4 | Pending |
-| CHAT-05 | Phase 4 | Pending |
-| CHAT-06 | Phase 4 | Pending |
-| CHAT-07 | Phase 4 | Pending |
+| CHAT-01 | Phase 4 | Complete |
+| CHAT-02 | Phase 4 | Complete |
+| CHAT-03 | Phase 4 | Complete |
+| CHAT-04 | Phase 4 | Complete |
+| CHAT-05 | Phase 4 | Complete |
+| CHAT-06 | Phase 4 | Complete |
+| CHAT-07 | Phase 4 | Complete |
 | LEARN-01 | Phase 2 | Complete |
 | LEARN-02 | Phase 3 | Complete |
-| LEARN-03 | Phase 4 | Pending |
+| LEARN-03 | Phase 4 | Complete |
 | LEARN-04 | Phase 2 | Complete |
 | LEARN-05 | Phase 4 | Complete |
 | LEARN-06 | Phase 1 | Complete |

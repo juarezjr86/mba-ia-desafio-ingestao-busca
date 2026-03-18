@@ -117,6 +117,9 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | 2026-03-18 | "Distância coseno (menor = mais similar)" label in search output | Counter-intuitive lower=better output needs explicit clarification for evaluators |
 | 2026-03-18 | Few-shot prompting (3 EXAMPLES in prompt) documented in LEARNING-rag.md | LLMs learn from patterns, not just instructions — 3 examples make refusal behavior consistent, not just described |
 | 2026-03-18 | RAG vs Fine-tuning decision table added to LEARNING-rag.md | Evaluator needs decision framework: RAG chosen because document is source of truth, questions are dynamic, pipeline is auditable |
+| 2026-03-18 | temperature=0 for ChatOpenAI in chat.py | Deterministic output; higher temperature increases hallucination risk in grounded Q&A context |
+| 2026-03-18 | Grounding via REGRAS block in prompt, not Python score-threshold | Prompt is the control mechanism — no Python filtering needed; cleaner, more pedagogically transparent |
+| 2026-03-18 | No LCEL chains in chat.py | Explicit retrieve→augment→generate steps keep the RAG pipeline traceable for learner and evaluator |
 
 ---
 
