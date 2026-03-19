@@ -33,3 +33,9 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Planning artifacts — internal GSD workflow files, not part of the deliverable
+.planning/
+
+# Development task tracker — not relevant to evaluators
+Tasks.md

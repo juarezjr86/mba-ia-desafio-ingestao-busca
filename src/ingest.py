@@ -9,15 +9,15 @@ import os
 from dotenv import load_dotenv
 
 # Por que load_dotenv() é chamado ANTES de tudo?
-# A classe OpenAIEmbeddings lê os.environ no momento em que é instanciada.
-# Se o .env não for carregado antes da criação do objeto, a OPENAI_API_KEY
+# A classe GoogleGenerativeAIEmbeddings lê os.environ no momento em que é instanciada.
+# Se o .env não for carregado antes da criação do objeto, a GOOGLE_API_KEY
 # ainda não existirá em os.environ e a inicialização falhará com erro de
 # autenticação. Carregar primeiro garante que a variável já esteja disponível.
 load_dotenv()
 
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_openai import OpenAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_postgres import PGVector
 
 
@@ -33,7 +33,7 @@ PDF_PATH = "pdf/Fechamento de estoque.pdf"
 COLLECTION_NAME = "documents"
 CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 150
-EMBEDDING_MODEL = "text-embedding-3-small"
+EMBEDDING_MODEL = "gemini-embedding-001"
 
 # Por que o prefixo "postgresql+psycopg://" e não "postgresql://" ou "postgresql+psycopg2://"?
 # O SQLAlchemy usa o prefixo para escolher o driver de banco de dados.
@@ -104,17 +104,17 @@ print(f"[2/3] Dividido: {len(documents)} páginas → {len(chunks)} chunks")
 # =============================================================================
 
 # Por que gerar embeddings?
-# Um embedding converte texto em um vetor de 1536 números (para o modelo
-# text-embedding-3-small). Textos com significados parecidos produzem vetores
+# Um embedding converte texto em um vetor de 768 números (para o modelo
+# gemini-embedding-001). Textos com significados parecidos produzem vetores
 # com valores parecidos — é como coordenadas GPS para o significado:
 # dois bairros próximos têm lat/lon parecidos; duas frases parecidas têm
 # vetores parecidos. Isso permite busca por similaridade semântica, não apenas
 # por palavras-chave iguais.
-embeddings = OpenAIEmbeddings(model=EMBEDDING_MODEL)
+embeddings = GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL)
 
 # Por que PGVector.from_documents() com esses parâmetros específicos?
 # Este método faz TRÊS coisas em uma única chamada:
-#   1. Chama a API da OpenAI para cada chunk e obtém o vetor de 1536 floats.
+#   1. Chama a API do Google para cada chunk e obtém o vetor de 768 floats.
 #   2. Insere (texto, vetor, metadata) na tabela langchain_pg_embedding do PostgreSQL.
 #   3. Cria as tabelas e a coleção no banco se ainda não existirem.
 #
