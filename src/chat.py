@@ -18,8 +18,7 @@ from dotenv import load_dotenv
 # que as variáveis estejam disponíveis antes de qualquer instanciação.
 load_dotenv()
 
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_postgres import PGVector
 
 
@@ -45,8 +44,9 @@ K = 10
 # ou, pior, respostas sem sentido sem nenhum erro visível.
 EMBEDDING_MODEL = "gemini-embedding-001"
 
-# Modelo do assignment. Fallback: 'gpt-4o-mini' se gpt-5-nano não estiver disponível.
-LLM_MODEL = "gpt-5-nano"
+# Modelo Gemini para geração de texto (rota Google do assignment).
+# Mesmo provedor dos embeddings — apenas uma API Key necessária (GOOGLE_API_KEY).
+LLM_MODEL = "gemini-2.5-flash-lite"
 
 # Por que "postgresql+psycopg://" e não "postgresql+psycopg2://"?
 # O SQLAlchemy usa o prefixo do connection string para selecionar o driver.
@@ -95,13 +95,12 @@ vector_store = PGVector(
 # a "inventar" detalhes não presentes no CONTEXTO. Temperature=0 garante
 # que a LLM produza sempre a mesma resposta para a mesma entrada.
 #
-# Por que dois provedores (Gemini + OpenAI)?
-# Embedding é uma tarefa especializada de representação vetorial de texto —
-# o gemini-embedding-001 é otimizado para isso e já estava em uso desde a
-# Fase 2 (ingest.py). Trocar o modelo de embedding agora apagaria os vetores
-# existentes. OpenAI (gpt-5-nano) é especificado no assignment para geração —
-# instrução do avaliador. Cada provedor faz o que faz melhor.
-llm = ChatOpenAI(model=LLM_MODEL, temperature=0)
+# Por que Google para embeddings E geração?
+# O assignment suporta as duas rotas (OpenAI ou Google). Neste projeto usamos
+# a rota Google: gemini-embedding-001 para vetorizar os chunks (ingest.py e
+# search.py) e gemini-2.5-flash-lite para gerar a resposta (chat.py).
+# Uma única GOOGLE_API_KEY cobre os dois passos.
+llm = ChatGoogleGenerativeAI(model=LLM_MODEL, temperature=0)
 
 
 # =============================================================================
@@ -174,7 +173,7 @@ RESPONDA A "PERGUNTA DO USUÁRIO"
 
         # -------------------------------------------------------------------
         # PASSO 4 — GERAÇÃO (Generation)
-        # llm.invoke(prompt) envia o prompt para a API da OpenAI e retorna
+        # llm.invoke(prompt) envia o prompt para a API do Google Gemini e retorna
         # um objeto AIMessage. A propriedade .content extrai o texto da resposta.
         # Usar str(resposta) retornaria a representação Python do objeto inteiro
         # — com metadados, tokens usados etc. — não apenas o texto gerado.
