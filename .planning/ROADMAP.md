@@ -170,6 +170,12 @@ Plans:
 
 **Requirements:** DELIVER-01..04
 
+**Plans:** 2 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — Fix bugs (.env.example, ingest.py comment, .gitignore) + write README.md in PT-BR (DELIVER-01, DELIVER-03, DELIVER-04)
+- [ ] 05-02-PLAN.md — LEARNING docs review pass + human checkpoint: make repo public + smoke test (DELIVER-02, DELIVER-04)
+
 ---
 
 ## Dependencies Between Phases
@@ -198,4 +204,4 @@ Phase 1 (Infrastructure)
 
 ---
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-18 — Phase 4 planned: 3 plans (04-01, 04-02, 04-03)*
+*Last updated: 2026-03-19 — Phase 5 planned: 2 plans (05-01, 05-02)*
