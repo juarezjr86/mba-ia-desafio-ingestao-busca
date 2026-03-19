@@ -318,24 +318,24 @@ resposta = llm.invoke(prompt)   # retorna AIMessage (objeto LangChain)
 print(f"RESPOSTA: {resposta.content}")  # .content extrai só o texto
 ```
 
-### Por que ChatOpenAI e não Google Gemini para geração?
+### Por que ChatGoogleGenerativeAI para geração?
 
-Este projeto usa **dois modelos diferentes com funções distintas**:
+Este projeto usa **dois modelos do mesmo provedor (Google)**:
 
 | Etapa | Modelo | API | Por quê |
 |-------|--------|-----|---------|
 | Embeddings (ingestão + busca) | `gemini-embedding-001` | Google Gemini | Gera vetores de 768 dims — todos os scripts devem usar o mesmo modelo |
-| Geração (resposta em linguagem natural) | `gpt-5-nano` | OpenAI | Especificação do trabalho exige OpenAI para a LLM — separação arquitetural deliberada |
+| Geração (resposta em linguagem natural) | `gemini-2.5-flash-lite` | Google Gemini | Mesma API que os embeddings — apenas uma `GOOGLE_API_KEY` necessária |
 
-Essa separação não é arbitrária. O spec do trabalho demonstra propositalmente que você pode
-combinar componentes de diferentes provedores — usando o melhor de cada um para cada função.
+Usar o mesmo provedor para embeddings e geração simplifica a configuração: uma única
+`GOOGLE_API_KEY` cobre todo o pipeline — ingestão, busca e resposta.
 
 ### Por que `temperature=0`?
 
 O parâmetro `temperature` controla o **grau de aleatoriedade na escolha de palavras** pela LLM:
 
 ```python
-llm = ChatOpenAI(model="gpt-5-nano", temperature=0)
+llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0)
 ```
 
 | temperature | Comportamento | Quando usar |
