@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: Phase 5 — Documentation & Delivery (05-01 complete)
+current_phase: Phase 5 — Documentation & Delivery (05-02 Task 1 complete, awaiting checkpoint)
 status: in_progress
-last_updated: "2026-03-19T15:23:28Z"
+last_updated: "2026-03-19T15:41:00Z"
 progress:
   total_phases: 5
   completed_phases: 4
@@ -15,9 +15,9 @@ progress:
 # Project State
 
 **Last updated:** 2026-03-19
-**Current phase:** Phase 5 — Documentation & Delivery (05-01 complete)
-**Overall progress:** 5 / 5 phases started; 9/10 plans complete (05-01 done — README.md + bug fixes)
-**Last session stopped at:** Completed 05-01-PLAN.md — README.md (11 sections, PT-BR), .env.example (OPENAI_API_KEY removed), ingest.py comments corrected (768/gemini-embedding-001), .gitignore updated
+**Current phase:** Phase 5 — Documentation & Delivery (05-02 Task 1 complete, checkpoint pending)
+**Overall progress:** 5 / 5 phases started; 9/10 plans complete (05-02 partial — LEARNING-rag.md corrected)
+**Last session stopped at:** Completed 05-02 Task 1 — LEARNING-rag.md corrected (ChatGoogleGenerativeAI/gemini-2.5-flash-lite); paused at checkpoint:human-verify for GitHub publication + smoke test
 
 ---
 
@@ -32,7 +32,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 
 ## Current Position
 
-**Next action:** Phase 5 plan 01 complete. Project is ready for GitHub publication — README, corrected .env.example, updated .gitignore, and fixed ingest.py comments all committed.
+**Next action:** Awaiting human checkpoint (Task 2): make GitHub repo public + run end-to-end smoke test following README. Type "aprovado" to continue and finalize plan 05-02.
 
 **What's ahead:**
 1. Phase 1: Infrastructure Setup — Docker, Python venv, requirements.txt, .env
@@ -51,7 +51,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | 2 | PDF Ingestion Pipeline | **Complete** | 2 | 02-01-SUMMARY.md, 02-02-SUMMARY.md |
 | 3 | Semantic Search | **Complete** | 1 | 03-01-SUMMARY.md |
 | 4 | CLI Chat Interface | **Complete** | 2 | 04-01-SUMMARY.md, 04-02-SUMMARY.md |
-| 5 | Documentation & Delivery | **In Progress** | 1 | 05-01-SUMMARY.md |
+| 5 | Documentation & Delivery | **In Progress** | 2 (partial) | 05-01-SUMMARY.md, 05-02-SUMMARY.md (partial — checkpoint pending) |
 
 ---
 
@@ -123,6 +123,7 @@ See: `.planning/PROJECT.md` (updated 2026-03-14)
 | 2026-03-19 | README written in PT-BR with 11 sections | Evaluator must be able to reach working chat in under 10 minutes following only the README |
 | 2026-03-19 | OPENAI_API_KEY removed from .env.example | chat.py uses ChatGoogleGenerativeAI — OpenAI key is stale and causes evaluator confusion |
 | 2026-03-19 | ingest.py comments corrected to 768/gemini-embedding-001 | Comments must match actual implementation — 1536/text-embedding-3-small was factually wrong |
+| 2026-03-19 | LEARNING-rag.md Section 7 corrected to ChatGoogleGenerativeAI/gemini-2.5-flash-lite | Learning doc must match actual implementation — ChatOpenAI/gpt-5-nano was stale after Phase 4 model switch |
 
 ---
 

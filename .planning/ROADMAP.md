@@ -13,7 +13,7 @@
 | 2 | 2/2 | Complete   | 2026-03-18 |
 | 3 | 1/1 | Complete    | 2026-03-18 |
 | 4 | 2/3 | In Progress|  |
-| 5 | 1/2 | In Progress|  |
+| 5 | 2/2 | Complete   | 2026-03-19 |
 
 ---
 
@@ -170,7 +170,7 @@ Plans:
 
 **Requirements:** DELIVER-01..04
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 05-01-PLAN.md — Fix bugs (.env.example, ingest.py comment, .gitignore) + write README.md in PT-BR (DELIVER-01, DELIVER-03, DELIVER-04)
