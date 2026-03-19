@@ -53,10 +53,10 @@
 
 ### Delivery (DELIVER)
 
-- [ ] **DELIVER-01**: `README.md` contains clear execution instructions: setup venv, configure .env, start Docker, run ingest, run chat
+- [x] **DELIVER-01**: `README.md` contains clear execution instructions: setup venv, configure .env, start Docker, run ingest, run chat
 - [ ] **DELIVER-02**: Project is in a public GitHub repository
-- [ ] **DELIVER-03**: `document.pdf` is included (or README documents where to place it)
-- [ ] **DELIVER-04**: Project works end-to-end from a clean environment following only the README instructions
+- [x] **DELIVER-03**: `document.pdf` is included (or README documents where to place it)
+- [x] **DELIVER-04**: Project works end-to-end from a clean environment following only the README instructions
 
 ---
 
@@ -129,10 +129,10 @@
 | LEARN-04 | Phase 2 | Complete |
 | LEARN-05 | Phase 4 | Complete |
 | LEARN-06 | Phase 1 | Complete |
-| DELIVER-01 | Phase 5 | Pending |
+| DELIVER-01 | Phase 5 | Complete |
 | DELIVER-02 | Phase 5 | Pending |
-| DELIVER-03 | Phase 5 | Pending |
-| DELIVER-04 | Phase 5 | Pending |
+| DELIVER-03 | Phase 5 | Complete |
+| DELIVER-04 | Phase 5 | Complete |
 
 **Coverage:**
 - v1 requirements: 30 total
