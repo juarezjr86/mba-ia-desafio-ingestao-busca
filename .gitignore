@@ -21,10 +21,6 @@ __pycache__/
 dist/
 build/
 
-# PDF files — often large and may contain proprietary content.
-# The README will instruct users where to place their document.pdf.
-*.pdf
-
 # OS-generated metadata files (not relevant to the project)
 .DS_Store
 Thumbs.db
@@ -39,3 +35,10 @@ Thumbs.db
 
 # Development task tracker — not relevant to evaluators
 Tasks.md
+
+# Claude Code tooling config — not part of the deliverable
+.claude/
+
+# Personal scratch notes and drafts — not part of the deliverable
+commands.txt
+temp/

@@ -67,7 +67,7 @@ CONNECTION_STRING = (
 # =============================================================================
 
 # Dois modos de uso:
-#   python src/search.py "fechamento de estoque"  → usa o argumento da linha de comando
+#   python src/search.py "document"  → usa o argumento da linha de comando
 #   python src/search.py                          → solicita a query interativamente
 # O modo com argumento é mais prático em scripts e pipelines automatizados.
 # O modo interativo é útil para exploração manual sem precisar redigitar o comando.

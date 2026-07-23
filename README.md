@@ -53,7 +53,7 @@ cp .env.example .env
 **5. Coloque o arquivo PDF**
 
 ```bash
-# Copie seu PDF para: pdf/Fechamento de estoque.pdf
+# Copie seu PDF para: raiz/document.pdf
 # O diretório pdf/ já existe no repositório.
 # Atenção: arquivos PDF devem ter camada de texto (PDFs escaneados sem OCR não funcionam).
 ```
@@ -79,7 +79,7 @@ python src/ingest.py
 Saída esperada:
 
 ```
-[1/3] Carregado: X páginas de 'pdf/Fechamento de estoque.pdf'
+[1/3] Carregado: X páginas de 'document.pdf'
 [2/3] Dividido: X páginas → Y chunks
 [3/3] Armazenado: Y vetores na coleção 'documents'
 Ingestão concluída.
@@ -139,7 +139,7 @@ Exibe os 10 chunks mais relevantes do banco com suas pontuações de similaridad
 │   ├── ingest.py               # Ingestão: PDF → chunks → embeddings → pgVector
 │   ├── search.py               # Busca diagnóstica: query → top-10 chunks
 │   └── chat.py                 # Chat CLI: REPL com RAG
-├── pdf/                        # Coloque aqui: pdf/Fechamento de estoque.pdf
+├── document.pdf                # Coloque aqui: document.pdf
 ├── docs/
 │   ├── LEARNING-infrastructure.md   # Docker, pgVector, psycopg — conceitos
 │   ├── LEARNING-ingestion.md        # Loaders, chunking, embeddings — conceitos
@@ -179,6 +179,6 @@ Re-executar `ingest.py` sem fazer o reset é seguro — o script limpa a coleç�
 |------|-------|---------|
 | `Cannot connect to the Docker daemon` | Docker Desktop não está em execução | Abra o Docker Desktop e aguarde iniciar |
 | `Connection refused` ao rodar `ingest.py` ou `chat.py` | Banco não iniciado | Execute `docker compose up -d` antes dos scripts Python |
-| `FileNotFoundError: pdf/Fechamento de estoque.pdf` | PDF não colocado no caminho correto | Copie o PDF para `pdf/Fechamento de estoque.pdf` |
+| `FileNotFoundError: document.pdf` | PDF não colocado no caminho correto | Copie o PDF para `document.pdf` |
 | Porta 5432 em conflito | PostgreSQL local já usa a porta | Pare o PostgreSQL local: `sudo systemctl stop postgresql` (Linux) ou via Services (Windows) |
 | `ModuleNotFoundError` | Dependências não instaladas ou venv não ativado | Ative o venv e rode `pip install -r requirements.txt` |

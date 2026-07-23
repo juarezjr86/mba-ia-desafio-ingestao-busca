@@ -6,6 +6,7 @@
 # =============================================================================
 
 import os
+import time
 from dotenv import load_dotenv
 
 # Por que load_dotenv() é chamado ANTES de tudo?
@@ -29,11 +30,19 @@ from langchain_postgres import PGVector
 # caçar valores espalhados pelo código. Um único ponto de modificação
 # reduz o risco de inconsistências entre chamadas diferentes.
 
-PDF_PATH = "pdf/Fechamento de estoque.pdf"
+PDF_PATH = "document.pdf"
 COLLECTION_NAME = "documents"
 CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 150
 EMBEDDING_MODEL = "gemini-embedding-001"
+
+# Por que enviar em batches pequenos com pausa?
+# A API gratuita do Google Gemini tem limite de requisições por minuto.
+# Enviar todos os chunks de uma vez (67 chunks) dispara o erro 429 RESOURCE_EXHAUSTED.
+# Com BATCH_SIZE=5, enviamos 5 chunks por vez e aguardamos BATCH_DELAY segundos
+# antes do próximo grupo — mantendo o ritmo dentro do limite gratuito.
+BATCH_SIZE = 5
+BATCH_DELAY = 10  # segundos de pausa entre batches
 
 # Por que o prefixo "postgresql+psycopg://" e não "postgresql://" ou "postgresql+psycopg2://"?
 # O SQLAlchemy usa o prefixo para escolher o driver de banco de dados.
@@ -112,11 +121,13 @@ print(f"[2/3] Dividido: {len(documents)} páginas → {len(chunks)} chunks")
 # por palavras-chave iguais.
 embeddings = GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL)
 
-# Por que PGVector.from_documents() com esses parâmetros específicos?
-# Este método faz TRÊS coisas em uma única chamada:
-#   1. Chama a API do Google para cada chunk e obtém o vetor de 768 floats.
-#   2. Insere (texto, vetor, metadata) na tabela langchain_pg_embedding do PostgreSQL.
-#   3. Cria as tabelas e a coleção no banco se ainda não existirem.
+# Por que criar o PGVector separado do add_documents()?
+# Antes usávamos PGVector.from_documents() que enviava todos os chunks de uma vez.
+# Agora separamos em dois passos para poder controlar o ritmo de envio:
+#   1. PGVector(...) — cria/limpa a coleção no banco (pre_delete_collection=True)
+#      sem enviar nenhum embedding ainda.
+#   2. add_documents(batch) em loop — envia BATCH_SIZE chunks por vez com pausa
+#      entre os grupos, respeitando o limite da API gratuita do Google Gemini.
 #
 # Por que pre_delete_collection=True?
 # Sem isso, toda execução do script ACRESCENTA novos registros ao banco.
@@ -131,17 +142,25 @@ embeddings = GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL)
 # legada. Usar o nome antigo não gera erro explícito — passa None silenciosamente
 # e causa uma falha confusa de conexão ou autenticação. Usar os nomes corretos
 # é obrigatório para esta versão do pacote.
-vector_store = PGVector.from_documents(
-    documents=chunks,
-    embedding=embeddings,
+vector_store = PGVector(
+    embeddings=embeddings,
     connection=CONNECTION_STRING,
     collection_name=COLLECTION_NAME,
     pre_delete_collection=True,
 )
+
+total_batches = (len(chunks) + BATCH_SIZE - 1) // BATCH_SIZE
+for i in range(0, len(chunks), BATCH_SIZE):
+    batch = chunks[i : i + BATCH_SIZE]
+    batch_num = i // BATCH_SIZE + 1
+    vector_store.add_documents(batch)
+    print(f"[3/3] Batch {batch_num}/{total_batches} armazenado ({len(batch)} chunks)...")
+    if i + BATCH_SIZE < len(chunks):
+        time.sleep(BATCH_DELAY)
 
 print(f"[3/3] Armazenado: {len(chunks)} vetores na coleção '{COLLECTION_NAME}'")
 print("Ingestão concluída.")
 
 # Para verificar no banco de dados após a ingestão:
 # docker exec pgvector_db psql -U user -d vectordb -c "SELECT COUNT(*) FROM langchain_pg_embedding;"
-# Deve retornar: 10 linhas (para o PDF "Fechamento de estoque.pdf" com 5 páginas)
+# Deve retornar: 10 linhas (para o PDF "document.pdf" com 5 páginas)

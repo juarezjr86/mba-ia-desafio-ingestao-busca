@@ -193,7 +193,7 @@ Quanto chunks recuperar? Não existe resposta única — depende da aplicação.
 lógica clara no tradeoff:
 
 **k muito pequeno (k=1, k=3):**
-- Risco de perder respostas multi-parte. Uma pergunta sobre "fechamento de estoque" pode ter
+- Risco de perder respostas multi-parte. Uma pergunta sobre "document" pode ter
   a resposta distribuída em 3 ou 4 chunks adjacentes. Com k=3, você talvez pegue só parte
   do procedimento.
 - A LLM responde com informação incompleta.

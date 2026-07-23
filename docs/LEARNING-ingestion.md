@@ -32,11 +32,11 @@ document.metadata      # informações sobre a origem do texto
 
 ### Exemplo real deste projeto
 
-Após carregar `pdf/Fechamento de estoque.pdf`, cada página vira um `Document` com metadata assim:
+Após carregar `document.pdf`, cada página vira um `Document` com metadata assim:
 
 ```python
 {
-    'source': 'pdf/Fechamento de estoque.pdf',
+    'source': 'document.pdf',
     'page': 0,
     'page_label': '1',
     'total_pages': 5,
@@ -183,7 +183,7 @@ Para cada chunk na lista de chunks:
        VALUES
            (uuid, collection_uuid, '[0.02, -0.31, ...]'::vector,
             'texto do chunk aqui',
-            '{"source": "pdf/Fechamento de estoque.pdf", "page": 0}'::jsonb)
+            '{"source": "document.pdf", "page": 0}'::jsonb)
 ```
 
 O método também cria automaticamente as tabelas `langchain_pg_collection` e
