@@ -50,11 +50,11 @@ cp .env.example .env
 # As variáveis POSTGRES_* já têm valores padrão — não é necessário alterar.
 ```
 
-**5. Coloque o arquivo PDF**
+**5. Arquivo PDF**
 
 ```bash
-# Copie seu PDF para: raiz/document.pdf
-# O diretório pdf/ já existe no repositório.
+# O arquivo document.pdf já está incluído na raiz do repositório — nenhuma ação necessária.
+# Para usar outro PDF, substitua document.pdf na raiz (mesmo nome de arquivo).
 # Atenção: arquivos PDF devem ter camada de texto (PDFs escaneados sem OCR não funcionam).
 ```
 
@@ -139,8 +139,11 @@ Exibe os 10 chunks mais relevantes do banco com suas pontuações de similaridad
 │   ├── ingest.py               # Ingestão: PDF → chunks → embeddings → pgVector
 │   ├── search.py               # Busca diagnóstica: query → top-10 chunks
 │   └── chat.py                 # Chat CLI: REPL com RAG
-├── document.pdf                # Coloque aqui: document.pdf
+├── document.pdf                # PDF já incluído para ingestão
+├── docker/
+│   └── init.sql                # Cria a extensão vector no Postgres na primeira subida
 ├── docs/
+│   ├── instrucoes.md                # Enunciado original do desafio
 │   ├── LEARNING-infrastructure.md   # Docker, pgVector, psycopg — conceitos
 │   ├── LEARNING-ingestion.md        # Loaders, chunking, embeddings — conceitos
 │   └── LEARNING-rag.md             # RAG, prompt engineering, alucinação — conceitos
